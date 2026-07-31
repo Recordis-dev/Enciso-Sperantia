@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>diagnosticadoc.com — Dx Digital · Dra. Beatriz Enciso Cuateco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1B4D47; --forest-dark:#123531; --sage:#6B8F71; --gold:#C99A3E; --terra:#B5654F;
+    --paper:#F7F5EF; --chart:#FFFDF8; --ink:#22282B; --ink-soft:#5B6360; --line:#E1DED3;
+    --mono:'Space Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper); font-family:'Inter',sans-serif; color:var(--ink); line-height:1.55;}
+  .sheet{max-width:1040px; margin:0 auto; background:var(--chart); box-shadow:0 30px 60px rgba(18,53,49,0.12); min-height:100vh;}
+
+  /* ---- Masthead: expediente clínico ---- */
+  .masthead{background:var(--forest-dark); color:#fff; padding:28px 44px 24px; position:relative; overflow:hidden;}
+  .masthead::after{content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%; background:var(--forest); opacity:.55;}
+  .mh-top{display:flex; justify-content:space-between; align-items:flex-start; position:relative; z-index:2;}
+  .logo{font-family:'Fraunces',serif; font-size:22px; font-weight:700;}
+  .logo span{color:var(--gold);}
+  .logo small{display:block; font-family:'Inter',sans-serif; font-size:10.5px; letter-spacing:2px; text-transform:uppercase; color:#BFD0CC; font-weight:600; margin-top:2px;}
+  .exp-no{font-family:var(--mono); font-size:11px; color:#BFD0CC; text-align:right;}
+  .exp-no b{color:var(--gold);}
+  .mh-title{font-family:'Fraunces',serif; font-size:30px; font-weight:600; margin-top:18px; position:relative; z-index:2;}
+  .mh-sub{font-size:13.5px; color:#D8E3E0; margin-top:4px; position:relative; z-index:2;}
+
+  /* ---- Ficha de identificación ---- */
+  .id-strip{display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line);}
+  .id-cell{padding:14px 20px; border-right:1px solid var(--line);}
+  .id-cell:last-child{border-right:none;}
+  .id-cell label{display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft);}
+  .id-cell div{font-size:13.5px; font-weight:600; margin-top:2px; color:var(--forest-dark);}
+
+  section{padding:26px 44px; border-bottom:1px solid var(--line);}
+  .tag{font-family:var(--mono); font-size:10.5px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700;}
+  h2{font-family:'Fraunces',serif; font-size:19px; margin:4px 0 12px; color:var(--forest-dark); font-weight:600;}
+  p.body-text{font-size:13.5px; color:var(--ink-soft); max-width:760px;}
+
+  /* ---- Vitales digitales ---- */
+  .vitals{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:6px;}
+  .vital{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:14px 12px; text-align:center;}
+  .vital .v-label{font-family:var(--mono); font-size:9px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft);}
+  .vital .v-num{font-family:'Fraunces',serif; font-size:24px; font-weight:700; margin:4px 0 2px;}
+  .vital .v-flag{display:inline-block; font-size:9.5px; font-weight:700; padding:2px 8px; border-radius:20px;}
+  .flag-crit{background:#F7E3DE; color:var(--terra);}
+  .flag-warn{background:#F6EBD3; color:#8A6A22;}
+  .flag-ok{background:#E4EEE1; color:#3E6B44;}
+
+  /* ---- DDx ---- */
+  .ddx-list{list-style:none; margin:0; padding:0; display:grid; gap:8px;}
+  .ddx-list li{display:flex; gap:12px; align-items:baseline; font-size:13.5px; color:var(--ink-soft); padding:8px 0; border-bottom:1px dashed var(--line);}
+  .ddx-list li:last-child{border-bottom:none;}
+  .ddx-num{font-family:var(--mono); color:var(--gold); font-weight:700; font-size:12px; min-width:22px;}
+  .ddx-list b{color:var(--ink);}
+
+  /* ---- Dx destacado (prescription style) ---- */
+  .dx-box{background:var(--forest); color:#fff; border-radius:14px; padding:26px 28px; margin-top:8px; position:relative;}
+  .dx-box .tag{color:var(--gold);}
+  .dx-box h3{font-family:'Fraunces',serif; font-size:24px; margin:8px 0 10px;}
+  .dx-box p{color:#D8E3E0; font-size:13.5px; max-width:680px;}
+  .dx-code{position:absolute; top:22px; right:28px; font-family:var(--mono); font-size:11px; color:#9FB3AF;}
+
+  /* ---- 5 P's ---- */
+  .fivep{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:10px;}
+  .p-card{border:1px solid var(--line); border-radius:10px; padding:14px; background:var(--paper);}
+  .p-card .p-letter{font-family:'Fraunces',serif; font-size:26px; font-weight:700; color:var(--forest);}
+  .p-card .p-name{font-family:var(--mono); font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color:var(--gold); font-weight:700; margin:2px 0 6px;}
+  .p-card p{font-size:12px; color:var(--ink-soft); margin:0;}
+
+  /* ---- Tx / Plan Rx style ---- */
+  .rx-wrap{border:1.5px dashed var(--line); border-radius:12px; padding:20px 24px; margin-top:10px; background:var(--paper);}
+  .rx-symbol{font-family:'Fraunces',serif; font-size:30px; color:var(--terra); font-weight:700; float:left; margin-right:14px; line-height:1;}
+  .rx-items{display:grid; gap:14px; margin-top:4px;}
+  .rx-item{display:grid; grid-template-columns:70px 1fr 130px; gap:14px; align-items:start; padding-bottom:12px; border-bottom:1px solid var(--line);}
+  .rx-item:last-child{border-bottom:none; padding-bottom:0;}
+  .rx-item .week{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--forest);}
+  .rx-item h4{margin:0 0 4px; font-size:14px; color:var(--ink);}
+  .rx-item p{margin:0; font-size:12.5px; color:var(--ink-soft);}
+  .rx-item .kpi-tag{font-family:var(--mono); font-size:10px; color:var(--sage); font-weight:700; text-align:right;}
+
+  /* ---- Pronóstico ---- */
+  .prognosis{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:8px;}
+  .prog-card{border-radius:10px; padding:16px 18px;}
+  .prog-good{background:#E9F1E6; border:1px solid #CFE0C8;}
+  .prog-bad{background:#F7E9E4; border:1px solid #EBD0C6;}
+  .prog-card b{display:block; font-size:13px; margin-bottom:6px;}
+  .prog-good b{color:#3E6B44;}
+  .prog-bad b{color:var(--terra);}
+  .prog-card p{font-size:12.5px; color:var(--ink-soft); margin:0;}
+
+  footer{padding:24px 44px 34px; text-align:center;}
+  footer .logo{justify-content:center; display:flex; flex-direction:column; align-items:center;}
+  .cta-strip{margin-top:14px; background:var(--gold); color:#3A2C0F; border-radius:30px; padding:10px 24px; display:inline-block; font-weight:700; font-size:13px;}
+  .fineprint{font-size:10.5px; color:var(--ink-soft); margin-top:14px; font-family:var(--mono);}
+
+  @media(max-width:820px){
+    .id-strip{grid-template-columns:1fr 1fr;}
+    .id-cell:nth-child(2){border-right:none;}
+    .vitals{grid-template-columns:repeat(2,1fr);}
+    .fivep{grid-template-columns:1fr 1fr;}
+    .rx-item{grid-template-columns:1fr; }
+    .prognosis{grid-template-columns:1fr;}
+    section, .masthead{padding-left:22px; padding-right:22px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="masthead">
+    <div class="mh-top">
+      <div class="logo">diagnosticadoc<span>.com</span><small>Dx digital para Dr@s</small></div>
+      <div class="exp-no">EXPEDIENTE N° <b>0001</b><br>Emisión: 31/jul/2026<br>Folio: SPERANTIA-CVA</div>
+    </div>
+    <div class="mh-title">Nota de Ingreso — Diagnóstico Digital</div>
+    <div class="mh-sub">Servicio de Estrategia Digital · Consulta de primera vez</div>
+  </div>
+
+  <div class="id-strip">
+    <div class="id-cell"><label>Paciente (marca)</label><div>Sperantia — Clínica del Dolor</div></div>
+    <div class="id-cell"><label>Titular</label><div>Dra. Beatriz Enciso Cuateco</div></div>
+    <div class="id-cell"><label>Especialidad</label><div>Algología · Intervencionismo del Dolor</div></div>
+    <div class="id-cell"><label>Ubicación</label><div>Cuernavaca, Morelos</div></div>
+  </div>
+
+  <section>
+    <div class="tag">Motivo de consulta</div>
+    <h2>"Tengo credenciales de primer nivel, pero mis pacientes no me encuentran en Google."</h2>
+    <p class="body-text">Especialista certificada FIPP (WIP) y CIPS, ponente en congresos internacionales, refiere baja captación digital de pacientes nuevos pese a alta autoridad clínica presencial.</p>
+  </section>
+
+  <section>
+    <div class="tag">Historia de la presencia digital actual (HPA)</div>
+    <h2>Padecimiento de 1 episodio, curso crónico, sin tratamiento previo</h2>
+    <p class="body-text">La paciente (marca) inicia actividad clínica con consultorio físico establecido en Torre Médica CEM y perfil pasivo en Doctoralia. No refiere sitio web propio, ni antecedente de campaña digital, contenido indexado, ni sistema de generación de reseñas. Único material existente: flyer impreso de marca y una publicación de terceros en Facebook (bajo engagement). Curso: estable pero estancado — sin deterioro agudo, sin mejoría espontánea.</p>
+  </section>
+
+  <section>
+    <div class="tag">Signos vitales digitales</div>
+    <h2>Exploración física del ecosistema digital</h2>
+    <div class="vitals">
+      <div class="vital"><div class="v-label">Sitio web</div><div class="v-num">0</div><span class="v-flag flag-crit">Ausente</span></div>
+      <div class="vital"><div class="v-label">Reseñas Doctoralia</div><div class="v-num">2</div><span class="v-flag flag-crit">Crítico</span></div>
+      <div class="vital"><div class="v-label">Google Business</div><div class="v-num">S/D</div><span class="v-flag flag-warn">Por verificar</span></div>
+      <div class="vital"><div class="v-label">Contenido indexado</div><div class="v-num">0</div><span class="v-flag flag-crit">Crítico</span></div>
+      <div class="vital"><div class="v-label">Autoridad clínica</div><div class="v-num">FIPP</div><span class="v-flag flag-ok">Alta</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="tag">Diagnósticos diferenciales</div>
+    <h2>¿Por qué la autoridad clínica no se refleja en digital?</h2>
+    <ul class="ddx-list">
+      <li><span class="ddx-num">01</span><span><b>Falta de tiempo clínico</b> — agenda saturada de consulta y procedimientos, sin horas para gestión digital.</span></li>
+      <li><span class="ddx-num">02</span><span><b>Delegación sin seguimiento</b> — flyer y redes gestionados de forma puntual por terceros, sin estrategia continua.</span></li>
+      <li><span class="ddx-num">03</span><span><b>Desconocimiento técnico del canal</b> — SEO, GBP y reputación digital no forman parte de la formación médica tradicional.</span></li>
+      <li><span class="ddx-num">04</span><span><b>Ausencia de sistema, no de pacientes satisfechos</b> — las reseñas existentes son 5 estrellas; el problema es volumen, no calidad.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="tag">Diagnóstico</div>
+    <div class="dx-box">
+      <div class="dx-code">CIE-DIGITAL · SACS-01</div>
+      <div class="tag">Dx principal</div>
+      <h3>Síndrome de Autoridad Clínica Silenciosa (SACS)</h3>
+      <p>Cuadro caracterizado por credenciales y autoridad clínica de alto nivel (FIPP·WIP, CIPS, ponencias internacionales) que no logran manifestarse en el ecosistema digital, resultando en captación de pacientes limitada al referido directo y bajo aprovechamiento del mercado de búsqueda local. Pronóstico favorable con tratamiento estructurado.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="tag">Formulación clínica · Modelo de las 5 P (equivalente digital)</div>
+    <h2>Del "por qué ahora" al "qué lo sostiene"</h2>
+    <div class="fivep">
+      <div class="p-card"><div class="p-letter">P</div><div class="p-name">Presentación</div><p>2 reseñas, 0 sitio web, 0 contenido indexado — invisibilidad ante búsqueda activa de pacientes.</p></div>
+      <div class="p-card"><div class="p-letter">P</div><div class="p-name">Predisponentes</div><p>Categoría de Doctoralia compartida con fisioterapeutas; mercado local competido sin diferenciación clara.</p></div>
+      <div class="p-card"><div class="p-letter">P</div><div class="p-name">Precipitantes</div><p>Ponencia internacional en jun. 2026 crea ventana de autoridad con fecha límite, aún sin explotar.</p></div>
+      <div class="p-card"><div class="p-letter">P</div><div class="p-name">Perpetuantes</div><p>Sin sistema de solicitud de reseñas ni canal de contacto de baja fricción (WhatsApp Business).</p></div>
+      <div class="p-card"><div class="p-letter">P</div><div class="p-name">Protectores</div><p>Certificación FIPP/WIP y CIPS reales, marca Sperantia ya definida, pacientes actuales satisfechos (5★).</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="tag">Tratamiento y plan (Rx)</div>
+    <h2>Plan terapéutico — 4 pilares en 12 semanas</h2>
+    <div class="rx-wrap">
+      <div class="rx-items">
+        <div class="rx-item">
+          <div class="week">Sem 1–3</div>
+          <div><h4>01 · Fundación Digital</h4><p>Sitio web v1, Google Business Profile, Doctoralia al 100%, WhatsApp Business.</p></div>
+          <div class="kpi-tag">KPI: sitio en vivo + GBP verificado</div>
+        </div>
+        <div class="rx-item">
+          <div class="week">Sem 2–6</div>
+          <div><h4>02 · Autoridad Clínica</h4><p>Contenido por padecimiento, repurposing de congresos, SEO local.</p></div>
+          <div class="kpi-tag">KPI: 6+ piezas indexadas</div>
+        </div>
+        <div class="rx-item">
+          <div class="week">Sem 4–9</div>
+          <div><h4>03 · Captación &amp; Conversión</h4><p>Landing pages, campañas geo-segmentadas, agenda en línea.</p></div>
+          <div class="kpi-tag">KPI: costo por cita definido</div>
+        </div>
+        <div class="rx-item">
+          <div class="week">Sem 8–12</div>
+          <div><h4>04 · Reputación &amp; Fidelización</h4><p>Motor de reseñas, referidos médicos, seguimiento a pacientes crónicos.</p></div>
+          <div class="kpi-tag">KPI: 2 → 20+ reseñas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="tag">Pronóstico</div>
+    <h2>Con tratamiento vs. sin tratamiento</h2>
+    <div class="prognosis">
+      <div class="prog-card prog-good">
+        <b>✓ Con adherencia al plan (12 semanas)</b>
+        <p>Perfil digital completo, contenido indexado, reputación multiplicada y embudo de captación medible. La ventana del congreso de junio 2026 se aprovecha como activo de autoridad, no se desperdicia.</p>
+      </div>
+      <div class="prog-card prog-bad">
+        <b>✕ Sin intervención</b>
+        <p>La categoría "Dolor crónico" en Cuernavaca sigue siendo ganada por perfiles con más reseñas y menor credencial clínica. La autoridad de la doctora permanece invisible para nuevos pacientes.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo">diagnosticadoc<span style="color:var(--gold)">.com</span></div>
+    <div class="cta-strip">Dx digital gratuito para tu consultorio → diagnosticadoc.com</div>
+    <div class="fineprint">Este documento es una analogía clínica con fines de comunicación estratégica. No constituye un diagnóstico médico.</div>
+  </footer>
+
+</div>
+</body>
+</html>
